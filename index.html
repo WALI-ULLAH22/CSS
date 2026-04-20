@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Master | Luxury Boutique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --luxury-gold: #c5a059;
+            --brand-deep: #0f1a18;
+            --brand-accent: #162a26;
+            --luxury-black: #050505;
+            --white: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--luxury-black); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(15, 26, 24, 0.95); backdrop-filter: blur(15px);
+            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo { font-family: 'Cinzel', serif; font-size: 1.6rem; color: var(--luxury-gold); font-weight: 700; letter-spacing: 3px; }
+        
+        .nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
+        .nav-links a { 
+            color: var(--white); text-decoration: none; font-size: 0.8rem; 
+            letter-spacing: 1.5px; text-transform: uppercase; transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 1px; bottom: -5px; left: 0;
+            background: var(--luxury-gold); transition: var(--transition);
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--luxury-gold); }
+
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .nav-icon { color: var(--luxury-gold); font-size: 1.2rem; cursor: pointer; transition: 0.3s; position: relative; }
+        .nav-icon:hover { transform: scale(1.1); }
+
+        .btn-luxury {
+            border: 1px solid var(--luxury-gold); color: var(--luxury-gold); background: transparent;
+            padding: 8px 20px; cursor: pointer; font-family: 'Cinzel'; font-size: 0.75rem; 
+            transition: var(--transition); border-radius: 4px;
+        }
+        .btn-luxury:hover { background: rgba(197, 160, 89, 0.1); transform: translateY(-2px); }
+        .btn-luxury.fill { background: var(--luxury-gold); color: black; }
+
+        /* --- HERO SLIDER --- */
+        .hero-slider { width: 100%; aspect-ratio: 16 / 9; margin-top: 75px; overflow: hidden; position: relative; }
+        .slider-track { display: flex; width: 1000%; height: 100%; transition: transform 0.8s ease-in-out; }
+        .slide { width: 10%; height: 100%; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); }
+
+        /* --- 9:16 VIDEO AD CARDS --- */
+        .video-section { padding: 60px 5%; text-align: center; }
+        .video-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px; 
+            justify-content: center; 
+        }
+        .video-card { 
+            aspect-ratio: 9 / 16; 
+            background: var(--brand-accent);
+            border-radius: 20px; 
+            overflow: hidden; 
+            border: 1px solid var(--luxury-gold); 
+            transition: var(--transition);
+        }
+        .video-card:hover { transform: scale(1.02); box-shadow: 0 10px 30px rgba(197, 160, 89, 0.3); }
+        .video-card video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- NEW ARRIVALS PRODUCT CARDS --- */
+        .product-showcase { padding: 80px 5%; background: linear-gradient(to bottom, var(--luxury-black), var(--brand-deep)); }
+        .section-title { font-family: 'Cinzel'; color: var(--luxury-gold); text-align: center; margin-bottom: 50px; letter-spacing: 4px; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .premium-card {
+            background: var(--brand-accent); border-radius: 15px; overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.1); transition: var(--transition);
+            position: relative;
+        }
+        .premium-card:hover { transform: translateY(-10px); border-color: var(--luxury-gold); }
+        
+        .image-wrapper { position: relative; width: 100%; aspect-ratio: 3/4; overflow: hidden; }
+        .premium-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .premium-card:hover img { transform: scale(1.1); }
+
+        .wishlist-btn {
+            position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.5);
+            color: white; border: none; width: 40px; height: 40px; border-radius: 50%;
+            cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center;
+        }
+        .wishlist-btn:hover { background: var(--luxury-gold); color: black; }
+        .wishlist-btn.active { color: #ff4b2b; }
+
+        .item-details { padding: 25px; text-align: center; }
+        .item-details h3 { font-family: 'Cinzel'; font-size: 1rem; margin-bottom: 10px; }
+        .price { color: var(--luxury-gold); font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; }
+        
+        .card-actions { display: flex; gap: 10px; }
+        .add-btn {
+            flex: 1; padding: 12px; background: transparent; border: 1px solid var(--luxury-gold);
+            color: var(--luxury-gold); font-family: 'Cinzel'; cursor: pointer; transition: 0.3s;
+        }
+        .add-btn:hover { background: var(--luxury-gold); color: black; }
+
+        /* --- PREMIUM FOOTER (INTEGRATED FROM UPPER CODE) --- */
+        .footer-premium {
+            background: var(--luxury-black); color: white; padding: 60px 5% 20px;
+            border-top: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .footer-cta {
+            background: var(--brand-deep); padding: 40px; border-radius: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 50px; border: 1px solid var(--luxury-gold);
+        }
+        .footer-cta h2 { font-family: 'Cinzel'; font-size: 1.8rem; }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 30px;
+            text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 40px;
+        }
+        .footer-col h4 { font-family: 'Cinzel'; color: var(--luxury-gold); margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; font-size: 0.85rem; color: #aaa; cursor: pointer; transition: 0.3s; }
+        .footer-col ul li:hover { color: var(--luxury-gold); padding-left: 5px; }
+
+        /* Social Icons Hover Tooltip Effect */
+        .social-wrapper { display: flex; gap: 15px; margin-top: 20px; }
+        .social-icon {
+            width: 40px; height: 40px; border-radius: 50%; background: #222;
+            display: flex; align-items: center; justify-content: center;
+            color: white; transition: 0.4s; position: relative; text-decoration: none;
+        }
+        .social-icon:hover { background: var(--luxury-gold); color: black; transform: translateY(-5px); }
+        .social-icon .tooltip {
+            position: absolute; top: -30px; background: var(--luxury-gold); color: black;
+            padding: 4px 8px; border-radius: 5px; font-size: 10px; opacity: 0; transition: 0.3s;
+            pointer-events: none;
+        }
+        .social-icon:hover .tooltip { opacity: 1; top: -40px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo-container">
+            <i class="fa-solid fa-crown" style="color:var(--luxury-gold)"></i>
+            <span class="logo">ELITE MASTER</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">Accessories</a></li>
+        </ul>
+        <div class="nav-actions">
+            <i class="fa-solid fa-magnifying-glass nav-icon"></i>
+            <i class="fa-solid fa-user nav-icon"></i>
+            <div class="nav-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cartCount" style="position:absolute; top:-5px; right:-10px; background:var(--luxury-gold); color:black; font-size:10px; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center;">0</span>
+            </div>
+            <button class="btn-luxury">LOGIN</button>
+            <button class="btn-luxury fill">SIGN UP</button>
+        </div>
+    </nav>
+
+    <div class="hero-slider">
+        <div class="slider-track" id="sliderTrack">
+            <div class="slide"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?fit=crop&w=1920&h=1080"></div>
+            <div class="slide"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?fit=crop&w=1920&h=1080"></div>
+        </div>
+    </div>
+
+    <div class="video-section">
+        <h2 class="section-title">CINEMATIC PREVIEW</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <video autoplay muted loop playsinline><source src="Pippit_20260413_EliteFashion.mp4" type="video/mp4"></video>
+            </div>
+            <div class="video-card">
+                <video autoplay muted loop playsinline><source src="Pippit_20260415_EliteUltraAd.mp4" type="video/mp4"></video>
+            </div>
+            <div class="video-card">
+                <video autoplay muted loop playsinline><source src="Pippit_20260413_EliteFashion.mp4" type="video/mp4"></video>
+            </div>
+        </div>
+    </div>
+
+    <section class="product-showcase">
+        <h2 class="section-title">NEW ARRIVALS</h2>
+        <div class="product-grid" id="mainProductGrid"></div>
+    </section>
+
+    <footer class="footer-premium">
+        <div class="footer-cta">
+            <div>
+                <h2>Join the Elite</h2>
+                <p style="color: #aaa;">Subscribe for early access to our private collections.</p>
+            </div>
+            <button class="btn-luxury fill" style="padding: 15px 40px;">SUBSCRIBE NOW</button>
+        </div>
+        
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="font-size: 1.2rem;">ELITE MASTER</a>
+                <p style="margin-top:20px; font-size: 0.8rem; color: #888;">Timeless elegance, redefined.</p>
+                <div class="social-wrapper">
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-instagram"></i><span class="tooltip">Instagram</span>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-tiktok"></i><span class="tooltip">TikTok</span>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-youtube"></i><span class="tooltip">YouTube</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Collections</h4>
+                <ul>
+                    <li>Haute Couture</li>
+                    <li>Pre-Order</li>
+                    <li>Accessories</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li>Shipping</li>
+                    <li>Returns</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Developers</h4>
+                <ul>
+                    <li>API</li>
+                    <li>Documentation</li>
+                    <li>Github</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li>About</li>
+                    <li>Careers</li>
+                    <li>Atelier</li>
+                </ul>
+            </div>
+        </div>
+        <p style="text-align:center; padding-top:40px; font-size: 0.7rem; color: #444;">© 2026 ELITE MASTER | Designed by Waliullah</p>
+    </footer>
+
+    <script>
+        let cartItems = 0;
+
+        function updateCart(btn) {
+            cartItems++;
+            document.getElementById('cartCount').innerText = cartItems;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> ADDED';
+            btn.style.background = "#4BB543";
+            btn.style.borderColor = "#4BB543";
+            btn.style.color = "white";
+            setTimeout(() => {
+                btn.innerHTML = "ADD TO BAG";
+                btn.style.background = "transparent";
+                btn.style.borderColor = "var(--luxury-gold)";
+                btn.style.color = "var(--luxury-gold)";
+            }, 2000);
+        }
+
+        function toggleWishlist(btn) {
+            btn.classList.toggle('active');
+            const icon = btn.querySelector('i');
+            icon.classList.toggle('fa-regular');
+            icon.classList.toggle('fa-solid');
+        }
+
+        // Automatic Slider Logic
+        let currentSlide = 0;
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % 2; 
+            document.getElementById('sliderTrack').style.transform = `translateX(-${currentSlide * 10}%)`;
+        }, 5000);
+
+        // Generate 10 Product Cards
+        const productImages = [
+            "https://images.unsplash.com/photo-1539109132382-381bb3f1c2b3?w=500",
+            "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500",
+            "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500",
+            "https://images.unsplash.com/photo-1520975954732-35dd22299614?w=500",
+            "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=500",
+            "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",
+            "https://images.unsplash.com/photo-1581338834647-b0fb40704e21?w=500",
+            "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500",
+            "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500",
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+        ];
+
+        const grid = document.getElementById('mainProductGrid');
+        productImages.forEach((img, index) => {
+            grid.innerHTML += `
+                <div class="premium-card">
+                    <div class="image-wrapper">
+                        <img src="${img}" alt="Luxury Item">
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="item-details">
+                        <h3>Elite Masterpiece No. ${200 + index}</h3>
+                        <p class="price">$${(Math.random() * 500 + 300).toFixed(2)}</p>
+                        <div class="card-actions">
+                            <button class="add-btn" onclick="updateCart(this)">ADD TO BAG</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

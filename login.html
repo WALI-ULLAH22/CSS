@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Luxury | Advanced Boutique Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --luxury-gold: #c5a059;
+            --luxury-gold-glow: rgba(197, 160, 89, 0.4);
+            --brand-deep: #0f1a18; 
+            --brand-accent: #162a26;
+            --brand-light: #f4f4f4; 
+            --luxury-black: #050505;
+            --white: #ffffff;
+            --error-red: #8b0000;
+            --radius-lg: 35px;
+            --shadow-premium: 0 40px 100px rgba(0,0,0,0.8);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--luxury-black);
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; font-family: 'Poppins', sans-serif;
+            overflow: hidden; position: relative;
+        }
+
+        #canvas-bg { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.6; }
+
+        .container {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            position: relative;
+            overflow: hidden;
+            width: 1100px;
+            max-width: 95%;
+            height: 650px;
+            z-index: 10;
+            box-shadow: var(--shadow-premium);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(197, 160, 89, 0.15);
+        }
+
+        .form-container {
+            position: absolute;
+            top: 0; height: 100%;
+            transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .login-container { left: 0; width: 50%; z-index: 2; }
+        .signup-container { left: 0; width: 50%; opacity: 0; z-index: 1; }
+
+        .container.active .login-container { transform: translateX(100%); opacity: 0; }
+        .container.active .signup-container { transform: translateX(100%); opacity: 1; z-index: 5; }
+
+        form {
+            background: var(--white);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 0 60px; height: 100%; text-align: center;
+        }
+
+        h1 { font-family: 'Cinzel', serif; color: var(--brand-deep); margin-bottom: 8px; font-size: 2.2rem; font-weight: 700; letter-spacing: 1px; }
+        h1 span { color: var(--luxury-gold); }
+        p.subtitle { font-size: 0.85rem; color: #555; margin-bottom: 25px; letter-spacing: 0.5px; }
+
+        .input-group { 
+            width: 100%; 
+            margin-bottom: 18px; 
+            text-align: left; 
+            position: relative; 
+        }
+
+        .input-group label { 
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            color: #999; 
+            font-weight: 700; 
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: white;
+            padding: 0 5px;
+        }
+        
+        input {
+            width: 100%; padding: 16px 18px;
+            background: #f9f9f9; border: 1.5px solid #eee;
+            border-radius: 12px; outline: none; transition: 0.4s ease;
+            font-size: 0.9rem; font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+
+        /* --- GLOWING TEXT EFFECT --- */
+        input:focus { 
+            border-color: var(--luxury-gold); 
+            background: #fff; 
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.15);
+            color: var(--brand-deep);
+            text-shadow: 0 0 5px rgba(197, 160, 89, 0.2);
+        }
+
+        input:focus + label,
+        input:not(:placeholder-shown) + label {
+            top: 0;
+            font-size: 0.65rem;
+            color: var(--luxury-gold);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--luxury-gold);
+            opacity: 0;
+            transition: 0.3s ease;
+            font-size: 1.1rem;
+            filter: drop-shadow(0 0 5px var(--luxury-gold-glow));
+        }
+
+        input:focus ~ .input-icon,
+        input:not(:placeholder-shown) ~ .input-icon {
+            opacity: 1;
+        }
+
+        .strength-meter { height: 4px; width: 0; background: var(--luxury-gold); margin-top: 5px; border-radius: 2px; transition: 0.4s; }
+
+        .btn-main {
+            width: 100%; padding: 16px;
+            background: var(--brand-deep); color: var(--luxury-gold);
+            border: 1px solid var(--luxury-gold); border-radius: 12px;
+            font-family: 'Cinzel', serif; font-weight: bold; font-size: 1rem;
+            cursor: pointer; transition: 0.4s; margin-top: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+        .btn-main:hover { background: var(--luxury-gold); color: var(--brand-deep); transform: translateY(-3px); box-shadow: 0 6px 20px var(--luxury-gold-glow); }
+
+        .overlay-container {
+            position: absolute; top: 0; left: 50%;
+            width: 50%; height: 100%;
+            overflow: hidden; transition: transform 0.7s ease-in-out;
+            z-index: 100;
+        }
+        .container.active .overlay-container { transform: translateX(-100%); }
+
+        .overlay {
+            background: var(--brand-deep);
+            background-image: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand-accent) 100%);
+            color: var(--luxury-gold);
+            position: relative; left: -100%;
+            height: 100%; width: 200%;
+            transform: translateX(0); transition: transform 0.7s ease-in-out;
+        }
+        .container.active .overlay { transform: translateX(50%); }
+
+        .overlay-panel {
+            position: absolute; top: 0;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 0 50px; text-align: center;
+            height: 100%; width: 50%;
+            transition: transform 0.7s ease-in-out;
+        }
+        
+        .overlay-panel h1 { color: var(--white); margin-bottom: 15px; }
+        .overlay-left { transform: translateX(-20%); }
+        .container.active .overlay-left { transform: translateX(0); }
+        .overlay-right { right: 0; transform: translateX(0); }
+        .container.active .overlay-right { transform: translateX(20%); }
+
+        .brand-icon { font-size: 90px; margin-bottom: 15px; color: var(--luxury-gold); text-shadow: 0 0 20px var(--luxury-gold-glow); animation: float 5s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        .ghost-btn {
+            background: transparent; border: 2px solid var(--luxury-gold);
+            padding: 12px 35px; border-radius: 35px; color: var(--luxury-gold);
+            font-family: 'Cinzel', serif; font-weight: 700; cursor: pointer;
+            margin-top: 25px; transition: 0.4s; text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .ghost-btn:hover { background: var(--luxury-gold); color: var(--brand-deep); transform: scale(1.05); }
+
+        .status-overlay {
+            position: absolute; inset: 0; 
+            background: radial-gradient(circle, var(--brand-accent) 0%, var(--brand-deep) 100%);
+            z-index: 200; display: none; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+            color: var(--luxury-gold);
+            animation: overlayEntry 0.5s ease-out;
+        }
+
+        @keyframes overlayEntry {
+            from { opacity: 0; transform: scale(1.1); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .status-overlay h1 { font-size: 3rem; letter-spacing: 5px; text-shadow: 0 0 30px var(--luxury-gold-glow); margin-bottom: 10px; color: var(--white); }
+        .status-overlay p { font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; color: var(--luxury-gold); }
+        
+        .status-overlay .loader-wrapper { position: relative; margin-top: 40px; width: 100px; height: 100px; }
+        .status-overlay .loader {
+            width: 100px; height: 100px; 
+            border: 2px solid rgba(197, 160, 89, 0.1); 
+            border-top: 2px solid var(--luxury-gold);
+            border-radius: 50%; 
+            animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="container" id="container">
+        
+        <div id="loginOverlay" class="status-overlay">
+            <h1>WELCOME BACK</h1>
+            <p>Verifying Elite Credentials</p>
+            <div class="loader-wrapper"><div class="loader"></div></div>
+        </div>
+
+        <div id="signupOverlay" class="status-overlay">
+            <h1>THANK YOU</h1>
+            <p>Initializing Your Luxury Journey</p>
+            <div class="loader-wrapper"><div class="loader"></div></div>
+        </div>
+
+        <div class="form-container signup-container">
+            <form id="signupForm" action="index.html" method="GET" autocomplete="off">
+                <h1>Create <span>Account</span></h1>
+                <p class="subtitle">Enter the realm of luxury fashion</p>
+                
+                <div class="input-group">
+                    <input type="text" placeholder=" " required>
+                    <label>Full Name</label>
+                    <span class="input-icon">✦</span>
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" placeholder=" " required>
+                    <label>Email Address</label>
+                    <span class="input-icon">✉</span>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="regPass" placeholder=" " required>
+                    <label>Password</label>
+                    <span class="input-icon">⛨</span>
+                    <div class="strength-meter" id="strengthMeter"></div>
+                </div>
+                
+                <button type="submit" class="btn-main">INITIALIZE ACCESS</button>
+            </form>
+        </div>
+
+        <div class="form-container login-container">
+            <form id="loginForm" action="index.html" method="GET">
+                <h1>Member <span>Access</span></h1>
+                <p class="subtitle">Return to your bespoke dashboard</p>
+                
+                <div class="input-group">
+                    <input type="email" placeholder=" " required>
+                    <label>Email Address</label>
+                    <span class="input-icon">✉</span>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" placeholder=" " required>
+                    <label>Secret Password</label>
+                    <span class="input-icon">⛨</span>
+                </div>
+                
+                <a href="#" style="color: #888; font-size: 0.75rem; text-decoration: none; margin-bottom: 15px; transition: 0.3s;" onmouseover="this.style.color='#c5a059'">Forgot Credentials?</a>
+                <button type="submit" class="btn-main">SECURE SIGN IN</button>
+            </form>
+        </div>
+
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <div class="brand-icon">✧</div>
+                    <h1>Already Member?</h1>
+                    <p style="color: rgba(255,255,255,0.7);">Access your curated collection and elite benefits.</p>
+                    <button class="ghost-btn" id="signInBtn">BACK TO LOGIN</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <div class="brand-icon">✧</div>
+                    <h1>Join the Elite?</h1>
+                    <p style="color: rgba(255,255,255,0.7);">Sign up now for an exclusive luxury experience.</p>
+                    <button class="ghost-btn" id="signUpBtn">CREATE ACCOUNT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const signUpBtn = document.getElementById('signUpBtn');
+        const signInBtn = document.getElementById('signInBtn');
+        const loginOverlay = document.getElementById('loginOverlay');
+        const signupOverlay = document.getElementById('signupOverlay');
+        const regPass = document.getElementById('regPass');
+        const strengthMeter = document.getElementById('strengthMeter');
+
+        signUpBtn.addEventListener('click', () => { container.classList.add("active"); });
+        signInBtn.addEventListener('click', () => { container.classList.remove("active"); });
+
+        regPass.addEventListener('input', () => {
+            let val = regPass.value;
+            let strength = 0;
+            if (val.length > 5) strength += 33;
+            if (val.match(/[A-Z]/)) strength += 33;
+            if (val.match(/[0-9]/)) strength += 34;
+            strengthMeter.style.width = strength + '%';
+            strengthMeter.style.background = strength < 40 ? '#8b0000' : (strength < 80 ? '#f0ad4e' : '#c5a059');
+        });
+
+        const handleFormSubmission = (formId, overlayElement) => {
+            const form = document.getElementById(formId);
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                overlayElement.style.display = 'flex';
+                setTimeout(() => { 
+                    window.location.href = "index.html"; 
+                }, 2000);
+            });
+        };
+
+        handleFormSubmission('loginForm', loginOverlay);
+        handleFormSubmission('signupForm', signupOverlay);
+
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+        
+        class Particle {
+            constructor() { this.init(); }
+            init() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.baseX = this.x; this.baseY = this.y;
+                this.density = (Math.random() * 30) + 1;
+                this.color = Math.random() > 0.5 ? '#c5a059' : '#ffffff';
+            }
+            draw() {
+                ctx.fillStyle = this.color; ctx.globalAlpha = 0.4;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+            update() {
+                let dx = mouse.x - this.x; let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < mouse.radius) {
+                    let force = (mouse.radius - distance) / mouse.radius;
+                    this.x -= (dx / distance) * force * this.density;
+                    this.y -= (dy / distance) * force * this.density;
+                } else {
+                    if (this.x !== this.baseX) this.x -= (this.x - this.baseX) / 10;
+                    if (this.y !== this.baseY) this.y -= (this.y - this.baseY) / 10;
+                }
+            }
+        }
+
+        function init() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            particles = []; for (let i = 0; i < 100; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.draw(); p.update(); });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init(); animate();
+    </script>
+</body>
+</html>

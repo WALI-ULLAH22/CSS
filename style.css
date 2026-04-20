@@ -1,0 +1,54 @@
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+@media (max-width: 1024px) {
+    .container {
+        width: 90%; /* Tablets par container chota ho jaye */
+        height: auto;
+        min-height: 550px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Mobile par upar-neeche show ho */
+        height: auto;
+        border-radius: 20px;
+    }
+
+    .overlay-container {
+        display: none; /* Mobile par sliding overlay aksar tang karta hai, isliye hidden rakhein */
+    }
+
+    .form-container {
+        position: relative;
+        width: 100% !important;
+        opacity: 1 !important;
+        transform: none !important;
+        padding: 40px 20px;
+    }
+
+    .login-container, .signup-container {
+        display: block; /* Mobile par simple form layout */
+    }
+
+    .hero h1 {
+        font-size: 3.5rem; /* Choti screens par font size kam */
+    }
+
+    .gateway-card {
+        width: 90%;
+        padding: 30px;
+    }
+
+    nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
